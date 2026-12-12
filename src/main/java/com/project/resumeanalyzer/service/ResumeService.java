@@ -37,7 +37,7 @@ public class ResumeService {
             // Collect missing skills
             List<String> missing = new ArrayList<>();
             for (String k : keywords) {
-                if (!text.toLowerCase().contains(k.toLowerCase())) {
+                if (!SkillMatcher.containsSkill(text, k)) {
                     missing.add(k);
                 }
             }

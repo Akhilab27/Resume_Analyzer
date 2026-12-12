@@ -1,10 +1,10 @@
-
 package com.project.resumeanalyzer.service;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class SkillMatcher {
 
@@ -25,14 +25,19 @@ public class SkillMatcher {
         return keywords;
     }
 
+    // True only if the skill appears as a whole word (not inside another word)
+    public static boolean containsSkill(String text, String skill) {
+        String regex = "(?<![a-z0-9])" + Pattern.quote(skill) + "(?![a-z0-9])";
+        return Pattern.compile(regex, Pattern.CASE_INSENSITIVE).matcher(text).find();
+    }
+
     // Count matching skills
     public static int countMatches(String text, List<String> keywords) {
 
         int count = 0;
-        text = text.toLowerCase();
 
         for (String skill : keywords) {
-            if (text.contains(skill)) {
+            if (containsSkill(text, skill)) {
                 count++;
             }
         }
