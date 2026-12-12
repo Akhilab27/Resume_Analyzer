@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Secrets - never commit ###
+.env
+.env.*
+*.env
+application-local.properties
+application-secret.properties
+secrets.properties
